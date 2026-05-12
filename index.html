@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Небольшие утилиты</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <h1>Полезные утилиты</h1>
+    <hr>
+    <h2>Местное звездное время и Юлианская дата</h2>
+    <form>
+        <input type="datetime-local" id="datetimeLST" name="datetime">
+        <label>Долгота:</label>
+        <input type="text" name="lon" id="lon">
+        <input onclick="calculateLST(this.form)" type="button" name="calc" value="ПЕРЕСЧИТАТЬ">
+        <pre id="LST"></pre>
+    </form>
+    <hr>
+    <h2>Градусы и радианы</h2>
+    <form action="">
+        <label>Градусы</label>
+        <input type="number" id="degrees">
+        <input onclick="deg2rad(this.form)" type="button" name="calc" value="В РАДИАНЫ"><input readonly=""
+            id="radiansFromDegrees" style="display: inline-block">
+        <br>
+        <label>Радианы</label>
+        <input type="number" id="radians">
+        <input onclick="rad2deg(this.form)" type="button" name="calc" value="В ГРАДУСЫ"><input id="degreesFromRadians"
+            readonly="" style="display: inline-block">
+    </form>
+    <hr>
+    <h2>Угловое расстояние</h2>
+    <form action="">
+        <label>RA</label>
+        <input id="ra1" placeholder="ЧЧ:ММ:СС">
+        <label>RA</label>
+        <input id="ra2" placeholder="ЧЧ:ММ:СС">
+        <br>
+        <label>dec</label>
+        <input id="dec1" placeholder="ГРАД:ММ:СС или десятичные">
+        <label>dec</label>
+        <input id="dec2" placeholder="ГРАД:ММ:СС или десятичные">
+        <br>
+        <input onclick="angularSeparation(this.form)" type="button" name="calc" value="РАССЧИТАТЬ">
+        <input id="angle" readonly="">
+    </form>
+    <hr>
+    <h2>Рефракция и атмосферное поглощение</h2>
+    <form action="">
+        <label>Высота над горизонтом (градусы)</label>
+        <input id="altHor" type="number">
+        <label>Высота над уровнем моря (м)</label>
+        <input id="altObs" type="number">
+        <br>
+        <input type="button" onclick="refraction(this.form)" value="РАССЧИТАТЬ РЕФРАКЦИЮ">
+        <br>
+        <label>Рефракция</label>
+        <input id="ref" readonly="">
+        <label>Поглощение</label>
+        <input id="extinction" readonly="">
+    </form>
+    <hr>
+    <h2>Градусы, минуты, секунды в десятичные</h2>
+    <form action="">
+        <label>ГРАД:ММ:СС в десятичные</label>
+        <input id="time" placeholder="ГРАД:ММ:СС">
+        <input onclick="time2degrees(this.form)" type="button" name="calc" value="В ГРАДУСЫ">
+        <input readonly="" id="degreesFromTime" style="display: inline-block">
+        <br>
+        <label>Десятичные в ГРАД:ММ:СС </label>
+        <input id="degrees" placeholder="десятичные">
+        <input onclick="degrees2time(this.form)" type="button" name="calc" value="В ЧАСЫ">
+        <input id="timeFromDegrees" readonly="" style="display: inline-block">
+    </form>
+    <hr>
+    <h2>Разница во времени</h2>
+    <form>
+        <label>Начало:</label>
+        <input type="datetime-local" id="start" name="datetime">
+        <label>Конец:</label>
+        <input type="datetime-local" id="end" name="datetime">
+        <input onclick="calculateTimeDiff(this.form)" type="button" value="РАССЧИТАТЬ">
+        <input id="timeDiff" readonly="" style="display: inline-block">
+    </form>
+    <script src="./utils.js"></script>
+</body>
+
+</html>
